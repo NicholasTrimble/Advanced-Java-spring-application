@@ -82,10 +82,9 @@
                 </td>
                 <td>
                   <strong>Room #: {{room.roomNumber}}</strong><br/>
-                  <strong>Prices:</strong><br>
-                  • US$ {{room.price}}<br>
-                  • C$ {{room.price}}<br>
-                  • €{{room.price}}
+                  <strong>Price: ${{room.price}}</strong><br/>
+                  <strong>Price: {{room.price | currency: 'C$'}}</strong><br/>
+                  <strong>Price: {{room.price | currency: '€'}}</strong>
                 </td>
                 <td>
                   <button type="submit" class="btn btn-primary" (click)="reserveRoom(room.id)">Reserve</button>
