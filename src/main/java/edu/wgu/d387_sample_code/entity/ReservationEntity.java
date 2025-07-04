@@ -18,7 +18,7 @@ public class ReservationEntity {
     @NotNull
     private LocalDate checkout;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "room_id", nullable = false)
     private RoomEntity roomEntity;
 

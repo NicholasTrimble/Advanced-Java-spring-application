@@ -1,26 +1,29 @@
 package edu.wgu.d387_sample_code.rest;
 
-import edu.wgu.d387_sample_code.service.TranslationService;
-import org.springframework.web.bind.annotation.CrossOrigin;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import edu.wgu.d387_sample_code.convertor.WelcomeServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Map;
 
 @RestController
-@RequestMapping("/api/welcome")
-@CrossOrigin
+@RequestMapping("/api")
 public class WelcomeController {
 
-    private final TranslationService translationService;
+    private WelcomeServiceImpl welcomeService;
 
-    public WelcomeController(TranslationService translationService) {
-        this.translationService = translationService;
+    @Autowired
+    public WelcomeController(WelcomeServiceImpl welcomeService) {
+
+        this.welcomeService = welcomeService;
     }
 
-    @GetMapping
-    public Map<String, String> getWelcomeMessages() {
-        return translationService.getWelcomeMessages();
+    @GetMapping("/welcome")
+    public String welcome() throws JsonProcessingException, InterruptedException {
+
+        this.welcomeService.startService();
+        return welcomeService.getJsonList();
     }
 }
